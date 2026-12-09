@@ -1,0 +1,18 @@
+{
+  "name": "siddhi-khalate-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio of Siddhi Khalate — Java Full Stack Developer (Spring Boot, React, Kafka, PostgreSQL)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
