@@ -1113,10 +1113,14 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .more-work-grid,
   .skills-grid,
   .edu-cred-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .more-work-grid {
+    grid-template-columns: 1fr;
+    max-width: 680px;
   }
 
   .repo-grid {

@@ -325,17 +325,6 @@ export const MORE_WORK = [
         'Migrating from MySQL to PostgreSQL exposed reserved-keyword table conflicts (user/role) and Large Object photo differences resolved by moving Blob columns to byte[].',
     },
   },
-  {
-    id: 'shophub',
-    title: 'ShopHub — Full-Stack E-Commerce Starter',
-    tag: 'More Work · Java 17 · Spring Boot 3.3.2 · MongoDB · React',
-    problemSolved:
-      'Provides product browsing, cart state, checkout, order history, and admin catalog management.',
-    myRole:
-      'Built the Spring Boot 3.3.2 REST backend with Spring Data MongoDB and JWT auth alongside a React storefront.',
-    stack: ['Java 17', 'Spring Boot 3.3.2', 'Spring Data MongoDB', 'Spring Security (JWT)', 'React', 'JavaScript'],
-    githubUrl: 'https://github.com/siddhikhalate/E-commerce',
-  },
 ];
 
 export const GITHUB_REPOS = [
