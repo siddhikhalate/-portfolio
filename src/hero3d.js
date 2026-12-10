@@ -3,51 +3,38 @@ import {
   BufferGeometry,
   CanvasTexture,
   Group,
-  IcosahedronGeometry,
   LineBasicMaterial,
-  LineSegments,
-  Mesh,
-  MeshBasicMaterial,
-  PerspectiveCamera,
+  LineLoop,
   Points,
   PointsMaterial,
+  PerspectiveCamera,
   Scene,
   SphereGeometry,
+  Mesh,
+  MeshBasicMaterial,
   Sprite,
   SpriteMaterial,
   SRGBColorSpace,
   Vector3,
   WebGLRenderer,
-  WireframeGeometry,
 } from 'three';
 
-const TECH_NODES = [
-  { label: 'Spring Boot', sub: 'Microservices & REST', pos: [0, 0.25, 0.55], color: '#38bdf8', scale: 1.18 },
-  { label: 'Java 21', sub: 'Core & Concurrency', pos: [-1.75, 1.05, -0.35], color: '#60a5fa', scale: 0.96 },
-  { label: 'React + TS', sub: 'UI & State', pos: [1.75, 0.95, -0.2], color: '#818cf8', scale: 0.96 },
-  { label: 'PostgreSQL', sub: 'JPA & Flyway', pos: [-1.45, -1.15, 0.25], color: '#38bdf8', scale: 0.94 },
-  { label: 'GitHub', sub: 'CI/CD & Source', pos: [1.55, -1.05, -0.4], color: '#a78bfa', scale: 0.92 },
+const ORBIT_BADGES = [
+  { label: 'Java', sub: '17 / 21', color: '#38bdf8', angle: 0.35, zBias: 0.25 },
+  { label: 'Spring Boot', sub: 'REST & Security', color: '#60a5fa', angle: 1.6, zBias: 0.35 },
+  { label: 'React', sub: 'TypeScript UI', color: '#818cf8', angle: 2.85, zBias: 0.15 },
+  { label: 'PostgreSQL', sub: 'JPA & Flyway', color: '#38bdf8', angle: 4.1, zBias: -0.15 },
+  { label: 'GitHub', sub: 'Actions CI/CD', color: '#a78bfa', angle: 5.35, zBias: 0.1 },
 ];
 
-const EDGES = [
-  [0, 1],
-  [0, 2],
-  [0, 3],
-  [0, 4],
-  [1, 3],
-  [2, 4],
-  [1, 2],
-];
-
-function createNodeSpriteTexture(label, sub, accent) {
+function createBadgeTexture(label, sub, accent) {
   const canvas = document.createElement('canvas');
-  canvas.width = 320;
-  canvas.height = 104;
+  canvas.width = 296;
+  canvas.height = 96;
   const ctx = canvas.getContext('2d');
 
-  // Rounded pill card
-  const r = 18;
-  ctx.fillStyle = '#080e1d';
+  const r = 20;
+  ctx.fillStyle = 'rgba(8, 13, 28, 0.96)';
   ctx.strokeStyle = accent;
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -64,24 +51,33 @@ function createNodeSpriteTexture(label, sub, accent) {
   ctx.fill();
   ctx.stroke();
 
-  // Accent indicator dot
   ctx.fillStyle = accent;
   ctx.beginPath();
-  ctx.arc(28, 36, 7, 0, Math.PI * 2);
+  ctx.arc(26, 35, 6.5, 0, Math.PI * 2);
   ctx.fill();
 
-  // Label text
-  ctx.fillStyle = '#f1f5f9';
-  ctx.font = '700 24px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '700 23px system-ui, -apple-system, Segoe UI, sans-serif';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label, 45, 37);
+  ctx.fillText(label, 42, 36);
 
-  // Sub-label text
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '500 17px system-ui, -apple-system, Segoe UI, sans-serif';
-  ctx.fillText(sub, 45, 72);
+  ctx.font = '500 16px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText(sub, 42, 68);
 
   return canvas;
+}
+
+function createOrbitRing(rx, ry, color, opacity) {
+  const pts = [];
+  const segs = 72;
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    pts.push(new Vector3(Math.cos(a) * rx, Math.sin(a) * ry, 0));
+  }
+  const geo = new BufferGeometry().setFromPoints(pts);
+  const mat = new LineBasicMaterial({ color, transparent: true, opacity });
+  return new LineLoop(geo, mat);
 }
 
 function hasWebGL() {
@@ -96,7 +92,7 @@ function hasWebGL() {
   }
 }
 
-export async function mountHero3D(container) {
+export function mountHero3D(container) {
   if (!container) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -105,8 +101,8 @@ export async function mountHero3D(container) {
     return;
   }
 
-  const width = container.clientWidth || 460;
-  const height = container.clientHeight || 380;
+  const width = container.clientWidth || 440;
+  const height = container.clientHeight || 420;
   const isMobile = window.innerWidth < 768;
 
   const renderer = new WebGLRenderer({
@@ -121,52 +117,37 @@ export async function mountHero3D(container) {
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(42, width / height, 0.1, 100);
-  camera.position.set(0, 0, isMobile ? 6.8 : 5.9);
+  camera.position.set(0, 0, isMobile ? 7.5 : 6.9);
 
-  const cluster = new Group();
-  scene.add(cluster);
+  const rig = new Group();
+  scene.add(rig);
 
-  // Subtle wireframe icosahedron core
-  const coreGeo = new IcosahedronGeometry(1.15, 1);
-  const wireGeo = new WireframeGeometry(coreGeo);
-  const wireMat = new LineBasicMaterial({
-    color: 0x38bdf8,
-    transparent: true,
-    opacity: 0.18,
-  });
-  const coreWire = new LineSegments(wireGeo, wireMat);
-  cluster.add(coreWire);
+  const rx = isMobile ? 1.72 : 1.9;
+  const ry = isMobile ? 1.56 : 1.62;
 
-  // Connection lines between tech nodes
-  const edgePoints = [];
-  for (const [a, b] of EDGES) {
-    edgePoints.push(new Vector3(...TECH_NODES[a].pos));
-    edgePoints.push(new Vector3(...TECH_NODES[b].pos));
-  }
-  const edgeGeo = new BufferGeometry().setFromPoints(edgePoints);
-  const edgeMat = new LineBasicMaterial({
-    color: 0x818cf8,
-    transparent: true,
-    opacity: 0.42,
-  });
-  const edgeLines = new LineSegments(edgeGeo, edgeMat);
-  cluster.add(edgeLines);
+  // Dual subtle orbital tracks framing the portrait
+  const outerRing = createOrbitRing(rx, ry, 0x38bdf8, 0.34);
+  outerRing.rotation.x = 0.14;
+  outerRing.rotation.y = -0.1;
+  rig.add(outerRing);
 
-  // Glowing spheres + readable label sprites
-  const sphereGeo = new SphereGeometry(0.11, 16, 16);
-  const sprites = [];
-  const textures = [];
+  const innerRing = createOrbitRing(rx * 0.86, ry * 0.86, 0x818cf8, 0.24);
+  innerRing.rotation.x = -0.18;
+  innerRing.rotation.y = 0.12;
+  rig.add(innerRing);
 
-  for (const node of TECH_NODES) {
-    const sphereMat = new MeshBasicMaterial({ color: node.color });
-    const sphere = new Mesh(sphereGeo, sphereMat);
-    sphere.position.set(...node.pos);
-    cluster.add(sphere);
+  // Orbiting node anchors + crisp tech pill sprites
+  const dotGeo = new SphereGeometry(0.065, 12, 12);
+  const orbiting = [];
 
-    const canvas = createNodeSpriteTexture(node.label, node.sub, node.color);
+  for (const item of ORBIT_BADGES) {
+    const dotMat = new MeshBasicMaterial({ color: item.color });
+    const dot = new Mesh(dotGeo, dotMat);
+    rig.add(dot);
+
+    const canvas = createBadgeTexture(item.label, item.sub, item.color);
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;
-    textures.push(texture);
 
     const spriteMat = new SpriteMaterial({
       map: texture,
@@ -175,33 +156,35 @@ export async function mountHero3D(container) {
       depthTest: false,
     });
     const sprite = new Sprite(spriteMat);
-    sprite.renderOrder = 2;
-    sprite.position.set(node.pos[0], node.pos[1] + 0.3, node.pos[2] + 0.08);
-    sprite.scale.set(1.62 * node.scale, 0.52 * node.scale, 1);
-    cluster.add(sprite);
-    sprites.push({ sprite, baseY: sprite.position.y, phase: Math.random() * Math.PI * 2 });
+    sprite.renderOrder = 3;
+    const scale = isMobile ? 1.24 : 1.38;
+    sprite.scale.set(scale, scale * 0.325, 1);
+    rig.add(sprite);
+
+    orbiting.push({ dot, sprite, baseAngle: item.angle, zBias: item.zBias });
   }
 
-  // Sparse ambient starfield nodes
-  const particleCount = isMobile ? 24 : 48;
+  // Sparse ambient particles around outer perimeter
+  const particleCount = isMobile ? 22 : 42;
   const pPos = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
-    pPos[i * 3] = (Math.random() - 0.5) * 7.5;
-    pPos[i * 3 + 1] = (Math.random() - 0.5) * 5.5;
-    pPos[i * 3 + 2] = (Math.random() - 0.5) * 4.0 - 0.8;
+    const angle = (i / particleCount) * Math.PI * 2;
+    const rad = 2.0 + Math.random() * 1.4;
+    pPos[i * 3] = Math.cos(angle) * rad;
+    pPos[i * 3 + 1] = Math.sin(angle) * (rad * 0.85);
+    pPos[i * 3 + 2] = (Math.random() - 0.5) * 1.4 - 0.5;
   }
-  const particleGeo = new BufferGeometry();
-  particleGeo.setAttribute('position', new BufferAttribute(pPos, 3));
-  const particleMat = new PointsMaterial({
+  const pGeo = new BufferGeometry();
+  pGeo.setAttribute('position', new BufferAttribute(pPos, 3));
+  const pMat = new PointsMaterial({
     color: 0x7dd3fc,
-    size: isMobile ? 0.045 : 0.04,
+    size: 0.04,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.45,
   });
-  const particles = new Points(particleGeo, particleMat);
+  const particles = new Points(pGeo, pMat);
   scene.add(particles);
 
-  // Swap static fallback visuals gently behind canvas
   container.appendChild(renderer.domElement);
   container.dataset.mode = 'webgl';
 
@@ -250,18 +233,24 @@ export async function mountHero3D(container) {
     lastTime = now;
     const t = now * 0.001;
 
-    // Gentle orbital drift + subtle pointer parallax
-    const targetRotY = Math.sin(t * 0.35) * 0.22 + pointerX * 0.25;
-    const targetRotX = Math.cos(t * 0.28) * 0.08 + pointerY * 0.14;
-    cluster.rotation.y += (targetRotY - cluster.rotation.y) * Math.min(1, dt * 4);
-    cluster.rotation.x += (targetRotX - cluster.rotation.x) * Math.min(1, dt * 4);
+    // Gentle orbital motion + subtle pointer tilt
+    const targetRotY = pointerX * 0.22;
+    const targetRotX = pointerY * 0.14;
+    rig.rotation.y += (targetRotY - rig.rotation.y) * Math.min(1, dt * 4);
+    rig.rotation.x += (targetRotX - rig.rotation.x) * Math.min(1, dt * 4);
 
-    coreWire.rotation.y += dt * 0.16;
-    coreWire.rotation.x += dt * 0.08;
-    particles.rotation.y -= dt * 0.04;
+    outerRing.rotation.z = t * 0.06;
+    innerRing.rotation.z = -t * 0.05;
+    particles.rotation.z += dt * 0.03;
 
-    for (const item of sprites) {
-      item.sprite.position.y = item.baseY + Math.sin(t * 1.1 + item.phase) * 0.045;
+    const orbitSpeed = t * 0.14;
+    for (const item of orbiting) {
+      const a = item.baseAngle + orbitSpeed;
+      const x = Math.cos(a) * rx;
+      const y = Math.sin(a) * ry;
+      const z = Math.sin(a * 1.5) * 0.28 + item.zBias;
+      item.dot.position.set(x, y, z);
+      item.sprite.position.set(x, y + (y >= 0 ? 0.22 : -0.22), z + 0.05);
     }
 
     renderer.render(scene, camera);

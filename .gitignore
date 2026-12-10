@@ -5,11 +5,10 @@ node_modules/
 dist/
 
 # Environment & secrets
-.env
-.env.*
+.env*
 
 # Vercel & editor artifacts
-.vercel/
+.vercel
 .DS_Store
 Thumbs.db
 *.log

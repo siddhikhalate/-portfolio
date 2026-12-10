@@ -14,7 +14,7 @@
 
 1. **FinGuard AI** — Six-service Java 21 / Spring Boot 3.3.5 event-driven transaction monitoring platform (Apache Kafka, Redis, PostgreSQL, Flyway, Spring AI with deterministic fallback, React)
 2. **PulseChat** — Real-time 1-to-1 and group chat with Java 17, Spring Boot 3.5.3, STOMP WebSockets, JWT auth on REST & WebSocket frames, PostgreSQL, Redis TTL presence, and React + TypeScript
-3. **More Work:** Lakeside Hotel Room Booking System (Java 17, Spring Boot 3.2.5, Spring Security JWT, PostgreSQL, React) and ShopHub E-Commerce Starter (Spring Boot 3.3.2, MongoDB, React)
+3. **More Work:** Lakeside Hotel Room Booking System (Java 17, Spring Boot 3.2.5, Spring Security JWT, PostgreSQL, React)
 
 ## Run Locally
 
@@ -40,7 +40,7 @@ Configured as a standard Vite static app (`npm run build` → `dist/`):
 
 ## Contact
 
-- **Email:** Siddh.khalate2000@gmail.com
+- **Email:** siddhi.khalate2000@gmail.com
 - **Phone:** +91 8999919346
 - **LinkedIn:** [linkedin.com/in/siddhi-khalate-04462a224](https://www.linkedin.com/in/siddhi-khalate-04462a224/)
 - **GitHub:** [github.com/siddhikhalate](https://github.com/siddhikhalate)

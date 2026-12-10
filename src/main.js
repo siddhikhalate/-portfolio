@@ -7,7 +7,6 @@ import {
   FEATURED_PROJECTS,
   GITHUB_REPOS,
   MORE_WORK,
-  PROFILE,
   SKILL_GROUPS,
 } from './data/portfolioData.js';
 
@@ -22,20 +21,19 @@ function escapeHtml(value) {
 
 function renderDetailBlocks(details) {
   const sections = [
-    ['Problem It Solves', details.problem],
-    ['My Role', details.role],
     ['Backend Features', details.backend],
     ['Frontend Features', details.frontend],
-    ['Database & Caching', details.database],
+    ['Database', details.database],
+    ['Security', details.security],
     ['Testing & CI', details.testing],
-    ['Deployment Status', details.deployment],
+    ['Deployment', details.deployment],
     ['What I Learned', details.learned],
   ];
 
   return `
     ${details.architectureSvg ? `
       <div class="details-arch">
-        <div class="details-arch-label">Architecture Overview</div>
+        <div class="details-arch-label">Architecture</div>
         ${details.architectureSvg}
       </div>` : ''}
     <div class="details-grid">
@@ -62,103 +60,104 @@ function renderFeaturedProjects() {
     const panelId = `details-${project.id}`;
 
     return `
-      <article class="project-card" id="project-${project.id}">
-        <div class="project-main">
-          <div class="project-media">
+      <article class="glass-card project-card" id="project-${project.id}">
+        <div class="project-media">
+          <button
+            type="button"
+            class="shot-frame js-open-lightbox"
+            data-src="${escapeHtml(firstShot.src)}"
+            data-alt="${escapeHtml(firstShot.alt)}"
+            data-caption="${escapeHtml(firstShot.caption)}"
+            aria-label="Inspect larger screenshot: ${escapeHtml(firstShot.caption)}"
+          >
+            <img
+              src="${escapeHtml(firstShot.src)}"
+              onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}"
+              data-fb="${escapeHtml(firstShot.fallback || '')}"
+              alt="${escapeHtml(firstShot.alt)}"
+              width="1120"
+              height="672"
+              loading="lazy"
+              decoding="async"
+              class="js-main-shot"
+              data-project="${escapeHtml(project.id)}"
+            />
+          </button>
+          ${
+            hasThumbs
+              ? `<div class="shot-thumbs" role="group" aria-label="${escapeHtml(project.title)} screenshots">
+                  ${project.screenshots
+                    .map(
+                      (shot, idx) => `
+                    <button
+                      type="button"
+                      class="shot-thumb js-switch-shot"
+                      data-project="${escapeHtml(project.id)}"
+                      data-src="${escapeHtml(shot.src)}"
+                      data-alt="${escapeHtml(shot.alt)}"
+                      data-caption="${escapeHtml(shot.caption)}"
+                      aria-pressed="${idx === 0 ? 'true' : 'false'}"
+                      aria-label="Show ${escapeHtml(shot.caption)}"
+                    >
+                      <img src="${escapeHtml(shot.thumb || shot.src)}" alt="" width="320" height="200" loading="lazy" decoding="async" />
+                    </button>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+        </div>
+
+        <div class="project-content">
+          <div class="project-eyebrow">${escapeHtml(project.eyebrow)}</div>
+          <h3 class="project-title">${escapeHtml(project.title)}</h3>
+          <p class="project-kv"><strong>Problem solved:</strong> ${escapeHtml(project.problemSolved)}</p>
+          <p class="project-kv"><strong>My role:</strong> ${escapeHtml(project.myRole)}</p>
+          ${project.liveNote ? `<p class="project-note">${escapeHtml(project.liveNote)}</p>` : ''}
+          <div class="chip-list" aria-label="Tech stack">
+            ${project.stack.map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`).join('')}
+          </div>
+          <div class="project-actions">
             <button
               type="button"
-              class="shot-frame js-open-lightbox"
-              data-src="${escapeHtml(firstShot.src)}"
-              data-alt="${escapeHtml(firstShot.alt)}"
-              data-caption="${escapeHtml(firstShot.caption)}"
-              aria-label="Inspect larger screenshot: ${escapeHtml(firstShot.caption)}"
+              class="btn btn-primary btn-sm js-toggle-details"
+              aria-expanded="false"
+              aria-controls="${panelId}"
             >
-              <img
-                src="${escapeHtml(firstShot.src)}"
-                alt="${escapeHtml(firstShot.alt)}"
-                width="1120"
-                height="672"
-                loading="lazy"
-                decoding="async"
-                class="js-main-shot"
-                data-project="${escapeHtml(project.id)}"
-              />
+              Architecture &amp; Details
             </button>
+            <a
+              class="btn btn-secondary btn-sm"
+              href="${escapeHtml(project.githubUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
             ${
-              hasThumbs
-                ? `<div class="shot-thumbs" role="group" aria-label="${escapeHtml(project.title)} screenshots">
-                    ${project.screenshots
-                      .map(
-                        (shot, idx) => `
-                      <button
-                        type="button"
-                        class="shot-thumb js-switch-shot"
-                        data-project="${escapeHtml(project.id)}"
-                        data-src="${escapeHtml(shot.src)}"
-                        data-alt="${escapeHtml(shot.alt)}"
-                        data-caption="${escapeHtml(shot.caption)}"
-                        aria-pressed="${idx === 0 ? 'true' : 'false'}"
-                        aria-label="Show ${escapeHtml(shot.caption)}"
-                      >
-                        <img src="${escapeHtml(shot.thumb || shot.src)}" alt="" width="320" height="200" loading="lazy" decoding="async" />
-                      </button>`
-                      )
-                      .join('')}
-                  </div>`
+              project.liveUrl
+                ? `<a
+                    class="btn btn-secondary btn-sm"
+                    href="${escapeHtml(project.liveUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ${escapeHtml(project.liveLabel || 'Live Demo')}
+                  </a>`
                 : ''
             }
-          </div>
-
-          <div class="project-content">
-            <div class="project-eyebrow">${escapeHtml(project.eyebrow)}</div>
-            <h3 class="project-title">${escapeHtml(project.title)}</h3>
-            <p class="project-summary">${escapeHtml(project.summary)}</p>
-            ${project.liveNote ? `<p class="project-note">${escapeHtml(project.liveNote)}</p>` : ''}
-            <div class="chip-list" aria-label="Tech stack">
-              ${project.stack.map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`).join('')}
-            </div>
-            <div class="project-actions">
-              <button
-                type="button"
-                class="btn btn-primary btn-sm js-toggle-details"
-                aria-expanded="false"
-                aria-controls="${panelId}"
-              >
-                Architecture &amp; Details
-              </button>
-              <a
-                class="btn btn-secondary btn-sm"
-                href="${escapeHtml(project.githubUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub Source
-              </a>
-              ${
-                project.liveUrl
-                  ? `<a
-                      class="btn btn-secondary btn-sm"
-                      href="${escapeHtml(project.liveUrl)}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      ${escapeHtml(project.liveLabel || 'Live Demo')}
-                    </a>`
-                  : ''
-              }
-              ${
-                project.swaggerUrl
-                  ? `<a
-                      class="btn btn-secondary btn-sm"
-                      href="${escapeHtml(project.swaggerUrl)}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Swagger API Docs
-                    </a>`
-                  : ''
-              }
-            </div>
+            ${
+              project.swaggerUrl
+                ? `<a
+                    class="btn btn-secondary btn-sm"
+                    href="${escapeHtml(project.swaggerUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Swagger Docs
+                  </a>`
+                : ''
+            }
           </div>
         </div>
 
@@ -180,7 +179,7 @@ function renderMoreWork() {
     const shot = item.screenshots?.[0];
 
     return `
-      <article class="more-card">
+      <article class="glass-card more-card">
         ${
           shot
             ? `<button
@@ -191,14 +190,24 @@ function renderMoreWork() {
                 data-caption="${escapeHtml(shot.caption)}"
                 aria-label="Inspect larger screenshot: ${escapeHtml(shot.caption)}"
               >
-                <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.alt)}" width="800" height="450" loading="lazy" decoding="async" />
+                <img
+                  src="${escapeHtml(shot.src)}"
+                  onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}"
+                  data-fb="${escapeHtml(shot.fallback || '')}"
+                  alt="${escapeHtml(shot.alt)}"
+                  width="720"
+                  height="405"
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>`
             : ''
         }
         <div class="more-card-body">
           <div class="project-eyebrow">${escapeHtml(item.tag)}</div>
           <h3 class="project-title" style="font-size:1.18rem;">${escapeHtml(item.title)}</h3>
-          <p class="project-summary">${escapeHtml(item.summary)}</p>
+          <p class="project-kv"><strong>Problem solved:</strong> ${escapeHtml(item.problemSolved)}</p>
+          <p class="project-kv"><strong>My role:</strong> ${escapeHtml(item.myRole)}</p>
           ${item.liveNote ? `<p class="project-note">${escapeHtml(item.liveNote)}</p>` : ''}
           <div class="chip-list">
             ${item.stack.map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`).join('')}
@@ -222,7 +231,7 @@ function renderMoreWork() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Source Code
+              View source code
             </a>
           </div>
         </div>
@@ -244,7 +253,7 @@ function renderGithubRepos() {
 
   container.innerHTML = GITHUB_REPOS.map(
     (repo) => `
-    <article class="repo-card">
+    <article class="glass-card repo-card">
       <h3 class="repo-name">${escapeHtml(repo.name)}</h3>
       <p class="repo-desc">${escapeHtml(repo.description)}</p>
       <div class="repo-foot">
@@ -274,7 +283,7 @@ function renderAboutAndSkills() {
   if (skillsEl) {
     skillsEl.innerHTML = SKILL_GROUPS.map(
       (group) => `
-      <div class="skill-group">
+      <div class="glass-card skill-group">
         <div class="skill-group-head">
           <h3>${escapeHtml(group.category)}</h3>
           <span class="skill-badge">${escapeHtml(group.badge)}</span>
@@ -293,7 +302,7 @@ function renderExperience() {
 
   el.innerHTML = EXPERIENCE.map(
     (item) => `
-    <article class="timeline-item">
+    <article class="glass-card timeline-item">
       <div class="timeline-period">${escapeHtml(item.period)}</div>
       <div>
         <h3 class="timeline-role">${escapeHtml(item.role)}</h3>
@@ -311,7 +320,7 @@ function renderEducationAndCredentials() {
   if (eduEl) {
     eduEl.innerHTML = EDUCATION.map(
       (edu) => `
-      <article class="edu-card">
+      <article class="glass-card edu-card">
         <div class="edu-year">${escapeHtml(edu.year)}</div>
         <h3 class="edu-deg">${escapeHtml(edu.degree)}</h3>
         <div class="edu-inst">${escapeHtml(edu.institution)}</div>
@@ -324,7 +333,7 @@ function renderEducationAndCredentials() {
   if (credEl) {
     credEl.innerHTML = CREDENTIALS.map(
       (cred) => `
-      <div class="cred-item">
+      <div class="glass-card cred-item">
         ${
           cred.url
             ? `<a class="cred-title icon-link" href="${escapeHtml(cred.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cred.title)} ↗</a>`
@@ -337,7 +346,6 @@ function renderEducationAndCredentials() {
 }
 
 function wireInteractions() {
-  // Expandable project panels
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('.js-toggle-details');
     if (toggleBtn) {
@@ -351,7 +359,6 @@ function wireInteractions() {
       return;
     }
 
-    // Switch project thumbnail
     const thumbBtn = e.target.closest('.js-switch-shot');
     if (thumbBtn) {
       const projectId = thumbBtn.dataset.project;
@@ -372,14 +379,12 @@ function wireInteractions() {
       return;
     }
 
-    // Open lightbox
     const lightboxTrigger = e.target.closest('.js-open-lightbox');
     if (lightboxTrigger) {
       openLightbox(lightboxTrigger);
     }
   });
 
-  // Mobile nav toggle
   const navToggle = document.getElementById('nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   if (navToggle && mobileMenu) {
@@ -403,7 +408,6 @@ function wireInteractions() {
     });
   }
 
-  // Active nav indicator
   const navLinks = document.querySelectorAll('.nav-links a[data-section]');
   const sections = document.querySelectorAll('main section[id]');
   if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
@@ -484,7 +488,6 @@ function initHero() {
       });
   };
 
-  // Load on first interaction, or after idle post-load so initial paint stays fast
   const events = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'keydown'];
   const onInteract = () => {
     events.forEach((ev) => window.removeEventListener(ev, onInteract));
@@ -507,7 +510,6 @@ function initHero() {
   );
 }
 
-// Hydrate page in a single pass before first paint
 renderFeaturedProjects();
 renderMoreWork();
 renderGithubRepos();

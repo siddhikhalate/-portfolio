@@ -4,8 +4,8 @@ export const PROFILE = {
   location: 'Pune, India',
   availability: 'Open to opportunities',
   intro:
-    'Java Full Stack Developer specializing in Spring Boot microservices, secured REST APIs, and relational databases, paired with React and TypeScript frontends.',
-  email: 'Siddh.khalate2000@gmail.com',
+    'Spring Boot first, React second. I build secured REST APIs, event-driven Java backends with PostgreSQL and Kafka, and responsive React + TypeScript interfaces.',
+  email: 'siddhi.khalate2000@gmail.com',
   phoneDisplay: '+91 8999919346',
   phoneHref: 'tel:+918999919346',
   linkedin: 'https://www.linkedin.com/in/siddhi-khalate-04462a224/',
@@ -16,9 +16,9 @@ export const PROFILE = {
 };
 
 export const ABOUT_PARAGRAPHS = [
-  'I am a Java Full Stack Developer based in Pune with a B.E. in Information Technology (2023, CGPA 8.6, First Class with Distinction) and trainee/internship experience across Java backend and web teams.',
-  'My core focus is designing Spring Boot REST APIs, enforcing stateless JWT and role-based security, modeling relational schemas in PostgreSQL and MySQL with Spring Data JPA/Hibernate, and connecting them cleanly to React and TypeScript interfaces.',
-  'Across my independent builds, I have implemented a six-service event-driven platform using Kafka, Redis, and Docker Compose, as well as a real-time STOMP WebSocket chat application deployed with GitHub Actions CI/CD.',
+  'I am a Java Full Stack Developer based in Pune with a B.E. in Information Technology (2023, CGPA 8.6, First Class with Distinction) and trainee and internship experience across Java backend and web teams.',
+  'My primary focus is building Spring Boot REST APIs, stateless JWT and role-based security, and relational data models in MySQL and PostgreSQL with Spring Data JPA/Hibernate, paired with React and TypeScript frontends.',
+  'Across my independent repositories, I have built a six-service event-driven microservices platform using Kafka, Redis, and Docker Compose, alongside a real-time STOMP WebSocket chat application automated with GitHub Actions CI/CD.',
 ];
 
 export const SKILL_GROUPS = [
@@ -32,7 +32,7 @@ export const SKILL_GROUPS = [
       'Spring Security (JWT)',
       'Spring Data JPA & Hibernate',
       'Spring Cloud Gateway',
-      'REST APIs & OpenAPI / Swagger',
+      'REST APIs & Swagger / OpenAPI',
       'Apache Kafka',
       'WebSocket (STOMP)',
       'Spring AI (with deterministic fallback)',
@@ -54,14 +54,14 @@ export const SKILL_GROUPS = [
   },
   {
     category: 'Database',
-    badge: 'Persistence & Cache',
+    badge: 'Data & Caching',
     items: [
       'PostgreSQL',
       'MySQL',
       'Flyway Migrations',
       'Redis (TTL Presence & Sliding Window)',
       'MongoDB (ShopHub starter)',
-      'SQL Schema & Indexing',
+      'SQL Schema Design',
     ],
   },
   {
@@ -85,8 +85,10 @@ export const FEATURED_PROJECTS = [
     id: 'finguard',
     eyebrow: 'Featured · Event-Driven Microservices',
     title: 'FinGuard AI — Transaction Monitoring Platform',
-    summary:
-      'Six-service Java 21 & Spring Boot 3.3.5 platform using Kafka events, Transactional Outbox, Redis sliding-window fraud scoring, and a React operations console.',
+    problemSolved:
+      'Synchronous monoliths struggle to score high-velocity transaction bursts in real time without risking dual-write inconsistencies between database writes and event streams.',
+    myRole:
+      'Designed and built the 6-service Spring Boot 3.3.5 microservices architecture, Kafka event flow, React operations dashboard, Docker Compose setup, and GitHub Actions CI workflow.',
     stack: [
       'Java 21',
       'Spring Boot 3.3.5',
@@ -103,93 +105,96 @@ export const FEATURED_PROJECTS = [
     liveUrl: 'https://finguard-platform.vercel.app/',
     liveLabel: 'Live UI Demo (Sample Data)',
     liveNote:
-      'Vercel hosts the React operations dashboard in built-in sample-data demo mode; the 6-service Spring Boot, Kafka, Redis, and PostgreSQL backend runs locally via Docker Compose.',
+      'Vercel hosts the React dashboard in built-in sample-data demo mode; the 6 Spring Boot microservices, Kafka, Redis, and PostgreSQL run locally via Docker Compose.',
     screenshots: [
       {
         src: '/images/finguard-dashboard.webp',
+        fallback: '/screens/finguard.png',
         thumb: '/images/finguard-dashboard-thumb.webp',
         alt: 'FinGuard AI executive fraud monitoring overview dashboard in demo mode',
         caption: 'Operations Overview & Transaction Event Simulator',
       },
       {
         src: '/images/finguard-transactions.webp',
+        fallback: '/screens/finguard.png',
         thumb: '/images/finguard-transactions-thumb.webp',
-        alt: 'FinGuard AI transaction management hub table showing flagged synthetic transactions',
-        caption: 'Transaction Management Hub (Sample Ledger)',
+        alt: 'FinGuard AI transaction management hub table showing sample transactions',
+        caption: 'Transaction Management Hub',
       },
       {
         src: '/images/finguard-incident.webp',
+        fallback: '/screens/finguard.png',
         thumb: '/images/finguard-incident-thumb.webp',
-        alt: 'FinGuard AI incident investigation view with deterministic fallback explainer',
-        caption: 'Incident Workbench & Deterministic AI Explainer',
+        alt: 'FinGuard AI incident investigation workbench with deterministic fallback explainer',
+        caption: 'Incident Workbench & AI Explainer',
       },
     ],
     details: {
-      problem:
-        'Synchronous monoliths struggle to evaluate velocity rules across transaction bursts while keeping database ledger writes and downstream event publishing consistent.',
-      role:
-        'Designed and implemented the 6-service Spring Boot microservices architecture, Kafka event flow, React operations console, Docker Compose stack, and GitHub Actions CI workflow.',
       architectureSvg: `
-        <svg viewBox="0 0 760 230" class="arch-svg" role="img" aria-label="FinGuard AI architecture diagram showing React UI, API Gateway, 5 downstream Spring Boot services, Kafka event bus, PostgreSQL databases, and Redis">
-          <rect x="12" y="84" width="118" height="62" rx="10" class="arch-node"/>
-          <text x="71" y="111" text-anchor="middle" class="arch-title">React Console</text>
-          <text x="71" y="129" text-anchor="middle" class="arch-sub">Vite + Tailwind</text>
+        <svg viewBox="0 0 760 220" class="arch-svg" role="img" aria-label="FinGuard AI architecture: React UI connects to API Gateway on port 8080 routing to Auth, Transaction, Fraud Detection with Redis, Incident, and AI Explanation services over Apache Kafka">
+          <rect x="10" y="78" width="118" height="62" rx="10" class="arch-node"/>
+          <text x="69" y="105" text-anchor="middle" class="arch-title">React Console</text>
+          <text x="69" y="123" text-anchor="middle" class="arch-sub">Vite + Tailwind</text>
 
-          <line x1="130" y1="115" x2="172" y2="115" class="arch-line"/>
-          <rect x="172" y="76" width="134" height="78" rx="10" class="arch-node arch-accent"/>
-          <text x="239" y="105" text-anchor="middle" class="arch-title">API Gateway</text>
-          <text x="239" y="123" text-anchor="middle" class="arch-sub">:8080 · JWT + RBAC</text>
-          <text x="239" y="139" text-anchor="middle" class="arch-sub">Gateway Key Header</text>
+          <line x1="128" y1="109" x2="170" y2="109" class="arch-line"/>
+          <rect x="170" y="70" width="136" height="78" rx="10" class="arch-node arch-accent"/>
+          <text x="238" y="99" text-anchor="middle" class="arch-title">API Gateway</text>
+          <text x="238" y="117" text-anchor="middle" class="arch-sub">:8080 · JWT + RBAC</text>
+          <text x="238" y="133" text-anchor="middle" class="arch-sub">Gateway Key Header</text>
 
-          <line x1="306" y1="92" x2="352" y2="42" class="arch-line"/>
-          <line x1="306" y1="115" x2="352" y2="115" class="arch-line"/>
-          <line x1="306" y1="138" x2="352" y2="188" class="arch-line"/>
+          <line x1="306" y1="86" x2="352" y2="38" class="arch-line"/>
+          <line x1="306" y1="109" x2="352" y2="109" class="arch-line"/>
+          <line x1="306" y1="132" x2="352" y2="180" class="arch-line"/>
 
-          <rect x="352" y="16" width="160" height="52" rx="9" class="arch-node"/>
-          <text x="432" y="38" text-anchor="middle" class="arch-title">Auth (:8081)</text>
-          <text x="432" y="55" text-anchor="middle" class="arch-sub">auth_db · SHA-256 Refresh</text>
+          <rect x="352" y="12" width="160" height="52" rx="9" class="arch-node"/>
+          <text x="432" y="34" text-anchor="middle" class="arch-title">Auth (:8081)</text>
+          <text x="432" y="51" text-anchor="middle" class="arch-sub">auth_db · Refresh Hash</text>
 
-          <rect x="352" y="86" width="160" height="58" rx="9" class="arch-node"/>
-          <text x="432" y="110" text-anchor="middle" class="arch-title">Transaction (:8082)</text>
-          <text x="432" y="128" text-anchor="middle" class="arch-sub">txn_db · Outbox + Idempotency</text>
+          <rect x="352" y="80" width="160" height="58" rx="9" class="arch-node"/>
+          <text x="432" y="104" text-anchor="middle" class="arch-title">Transaction (:8082)</text>
+          <text x="432" y="122" text-anchor="middle" class="arch-sub">txn_db · Outbox + Idemp.</text>
 
-          <rect x="352" y="162" width="160" height="52" rx="9" class="arch-node"/>
-          <text x="432" y="184" text-anchor="middle" class="arch-title">AI Explainer (:8085)</text>
-          <text x="432" y="201" text-anchor="middle" class="arch-sub">Spring AI + Fallback Map</text>
+          <rect x="352" y="156" width="160" height="52" rx="9" class="arch-node"/>
+          <text x="432" y="178" text-anchor="middle" class="arch-title">AI Explainer (:8085)</text>
+          <text x="432" y="195" text-anchor="middle" class="arch-sub">Spring AI + Fallback Map</text>
 
-          <line x1="512" y1="115" x2="554" y2="115" class="arch-line-dashed"/>
-          <rect x="554" y="20" width="194" height="56" rx="10" class="arch-node arch-violet"/>
-          <text x="651" y="43" text-anchor="middle" class="arch-title">Fraud Engine (:8083)</text>
-          <text x="651" y="61" text-anchor="middle" class="arch-sub">fraud_db + Redis 7.2 Window</text>
+          <line x1="512" y1="109" x2="554" y2="109" class="arch-line-dashed"/>
+          <rect x="554" y="14" width="196" height="54" rx="10" class="arch-node arch-violet"/>
+          <text x="652" y="37" text-anchor="middle" class="arch-title">Fraud Engine (:8083)</text>
+          <text x="652" y="55" text-anchor="middle" class="arch-sub">fraud_db + Redis 7.2</text>
 
-          <rect x="554" y="90" width="194" height="50" rx="10" class="arch-node arch-violet"/>
-          <text x="651" y="112" text-anchor="middle" class="arch-title">Kafka (KRaft Bus)</text>
-          <text x="651" y="129" text-anchor="middle" class="arch-sub">3 Event Topics</text>
+          <rect x="554" y="84" width="196" height="50" rx="10" class="arch-node arch-violet"/>
+          <text x="652" y="106" text-anchor="middle" class="arch-title">Kafka (KRaft Bus)</text>
+          <text x="652" y="123" text-anchor="middle" class="arch-sub">3 Event Topics</text>
 
-          <rect x="554" y="156" width="194" height="58" rx="10" class="arch-node arch-violet"/>
-          <text x="651" y="180" text-anchor="middle" class="arch-title">Incident Service (:8084)</text>
-          <text x="651" y="198" text-anchor="middle" class="arch-sub">incident_db · Audit Log</text>
+          <rect x="554" y="150" width="196" height="56" rx="10" class="arch-node arch-violet"/>
+          <text x="652" y="174" text-anchor="middle" class="arch-title">Incident Service (:8084)</text>
+          <text x="652" y="192" text-anchor="middle" class="arch-sub">incident_db · Audit Log</text>
         </svg>`,
       backend:
-        'Spring Cloud Gateway validates JWTs, enforces role rules (USER, ANALYST, ADMIN), strips spoofed headers, and signs downstream requests with X-Internal-Gateway-Key verified via MessageDigest.isEqual. Transaction Service persists ledger rows and OutboxEvent entries atomically with idempotency keys. Fraud Detection evaluates 4 Strategy rules and Redis velocity; AI Explanation Service uses Spring AI with DeterministicFallbackExplainer.',
+        'Six Spring Boot 3.3.5 services (API Gateway, Auth, Transaction, Fraud Detection, Incident, AI Explanation). Transaction Service writes ledger records and OutboxEvent entries atomically; Fraud Engine runs 4 Strategy rules and Redis sliding-window checks; AI Explainer uses Spring AI with DeterministicFallbackExplainer.',
       frontend:
-        'React 18 + Tailwind CSS operations console with Overview Dashboard, live scenario simulator, Transaction Management Hub, Fraud Risk Feed, Incident Investigation Workbench, and Fraud Rules Engine.',
+        'React 18 + Tailwind CSS operations console with Overview Dashboard, event scenario simulator, Transaction Hub, Fraud Risk Feed, Incident Investigation Workbench, and Fraud Rules Engine.',
       database:
-        'Dedicated PostgreSQL 16 databases per relational service (auth_db, txn_db, fraud_db, incident_db) managed by Flyway migrations, Redis 7.2 for 120s/300s sliding-window tracking, and an in-memory ConcurrentHashMap in AI Explanation Service.',
+        'Dedicated PostgreSQL 16 databases (auth_db, txn_db, fraud_db, incident_db) versioned via Flyway migrations, Redis 7.2 for sliding-window velocity tracking, and an in-memory ConcurrentHashMap in AI Explanation Service.',
+      security:
+        'API Gateway validates JWTs, enforces role rules (USER, ANALYST, ADMIN), strips spoofable X-User-* headers, and forwards X-Internal-Gateway-Key verified by downstream services with MessageDigest.isEqual. Refresh tokens are stored as SHA-256 hashes with 15-minute lockout after 5 failed logins.',
       testing:
-        '15 JUnit 5 & Mockito test classes across all 6 services (52 @Test methods verified in source; README suite lists 57 tests including H2 integration runs) plus .github/workflows/ci.yml running Maven tests with PostgreSQL & Redis containers and frontend build.',
+        '15 JUnit 5 & Mockito test classes across all 6 services (52 @Test annotations in source; README suite documents 57 tests with H2 integration checks) plus .github/workflows/ci.yml running Maven tests against PostgreSQL 16 & Redis 7.2 containers.',
       deployment:
-        'Frontend hosted on Vercel in demo mode (built-in sample fallback when localhost:8080 is unreachable); full backend stack packaged with multi-stage Dockerfiles and docker-compose.yml.',
+        'Frontend hosted on Vercel in demo mode (built-in sample fallback when localhost:8080 is unreachable); full backend stack runs locally via multi-stage Dockerfiles and docker-compose.yml.',
       learned:
-        'Implementing the Transactional Outbox in transaction-service clarified how to avoid PostgreSQL/Kafka dual-write bugs, and building DeterministicFallbackExplainer reinforced why risk tooling needs predictable fallbacks when LLM APIs are absent.',
+        'Implementing the Transactional Outbox in transaction-service showed how to avoid dual-write race conditions between PostgreSQL and Kafka, and building DeterministicFallbackExplainer reinforced why assistive AI needs rule-grounded fallbacks.',
     },
   },
   {
     id: 'pulsechat',
     eyebrow: 'Featured · Real-Time WebSocket + REST',
     title: 'PulseChat — Real-Time 1-to-1 & Group Chat',
-    summary:
-      'Production-style Spring Boot 3 & STOMP WebSocket messaging app with JWT verification on REST and WebSocket frames, PostgreSQL chat history, and Redis TTL presence.',
+    problemSolved:
+      'HTTP polling adds latency and overhead for messaging, while basic WebSocket apps often omit frame-level JWT verification, room-membership authorization, and duplicate-send protection.',
+    myRole:
+      'Built the Spring Boot 3 REST + STOMP WebSocket backend, React + TypeScript client, PostgreSQL schema, Redis TTL presence tracking, test suites, and GitHub Actions CI/CD workflow.',
     stack: [
       'Java 17',
       'Spring Boot 3.5.3',
@@ -207,61 +212,60 @@ export const FEATURED_PROJECTS = [
     liveLabel: 'Live Demo',
     swaggerUrl: 'https://pulsechat-backend-jnvi.onrender.com/swagger-ui.html',
     liveNote:
-      'Verified live end-to-end (Vercel UI + Render Spring Boot backend + WSS STOMP + Neon + Upstash). Render free tier may take ~30–60s to wake after idle; seeded demo accounts: alex / priya.',
+      'Verified live end-to-end (Vercel UI + Render Spring Boot backend + WSS STOMP + Neon + Upstash). Render free tier takes ~30–60s to wake after idle; demo accounts: alex / priya.',
     screenshots: [
       {
         src: '/images/pulsechat-demo.webp',
-        alt: 'PulseChat real-time group chat interface showing live STOMP messages and presence indicator',
+        fallback: '/screens/pulsechat.png',
+        alt: 'PulseChat real-time group chat interface showing live STOMP messages and online presence',
         caption: 'General Lounge Real-Time Chat & Redis Online Presence',
       },
     ],
     details: {
-      problem:
-        'HTTP polling wastes bandwidth for messaging, while basic WebSocket tutorials often skip frame-level JWT authentication, room membership authorization, and duplicate-send protection.',
-      role:
-        'Built the Spring Boot REST + STOMP WebSocket backend, React + TypeScript UI, PostgreSQL schema, Redis TTL presence service, automated tests, and GitHub Actions CI/CD workflow.',
       architectureSvg: `
-        <svg viewBox="0 0 760 190" class="arch-svg" role="img" aria-label="PulseChat architecture diagram showing React TypeScript browsers connecting over HTTPS REST and WSS STOMP to Spring Boot backend backed by Neon PostgreSQL and Upstash Redis">
-          <rect x="16" y="24" width="170" height="56" rx="10" class="arch-node"/>
-          <text x="101" y="48" text-anchor="middle" class="arch-title">Browser Tab 1</text>
-          <text x="101" y="66" text-anchor="middle" class="arch-sub">React 18 + TypeScript</text>
+        <svg viewBox="0 0 760 186" class="arch-svg" role="img" aria-label="PulseChat architecture: React TypeScript clients connect over HTTPS REST and WSS STOMP to Spring Boot 3 backend with Neon PostgreSQL and Upstash Redis">
+          <rect x="14" y="22" width="172" height="56" rx="10" class="arch-node"/>
+          <text x="100" y="46" text-anchor="middle" class="arch-title">Browser Tab 1</text>
+          <text x="100" y="64" text-anchor="middle" class="arch-sub">React 18 + TypeScript</text>
 
-          <rect x="16" y="108" width="170" height="56" rx="10" class="arch-node"/>
-          <text x="101" y="132" text-anchor="middle" class="arch-title">Browser Tab 2</text>
-          <text x="101" y="150" text-anchor="middle" class="arch-sub">@stomp/stompjs Client</text>
+          <rect x="14" y="106" width="172" height="56" rx="10" class="arch-node"/>
+          <text x="100" y="130" text-anchor="middle" class="arch-title">Browser Tab 2</text>
+          <text x="100" y="148" text-anchor="middle" class="arch-sub">@stomp/stompjs Client</text>
 
-          <line x1="186" y1="52" x2="262" y2="90" class="arch-line"/>
-          <line x1="186" y1="136" x2="262" y2="98" class="arch-line"/>
+          <line x1="186" y1="50" x2="262" y2="88" class="arch-line"/>
+          <line x1="186" y1="134" x2="262" y2="96" class="arch-line"/>
 
-          <rect x="262" y="48" width="224" height="92" rx="10" class="arch-node arch-accent"/>
-          <text x="374" y="78" text-anchor="middle" class="arch-title">Spring Boot 3 Backend</text>
-          <text x="374" y="98" text-anchor="middle" class="arch-sub">REST + STOMP Broker (:8080)</text>
-          <text x="374" y="116" text-anchor="middle" class="arch-sub">JwtAuthenticationFilter +</text>
-          <text x="374" y="132" text-anchor="middle" class="arch-sub">StompAuthChannelInterceptor</text>
+          <rect x="262" y="46" width="224" height="92" rx="10" class="arch-node arch-accent"/>
+          <text x="374" y="76" text-anchor="middle" class="arch-title">Spring Boot 3 Backend</text>
+          <text x="374" y="96" text-anchor="middle" class="arch-sub">REST + STOMP Broker (:8080)</text>
+          <text x="374" y="114" text-anchor="middle" class="arch-sub">JwtAuthenticationFilter +</text>
+          <text x="374" y="130" text-anchor="middle" class="arch-sub">StompAuthChannelInterceptor</text>
 
-          <line x1="486" y1="74" x2="554" y2="52" class="arch-line"/>
-          <line x1="486" y1="114" x2="554" y2="136" class="arch-line"/>
+          <line x1="486" y1="72" x2="554" y2="50" class="arch-line"/>
+          <line x1="486" y1="112" x2="554" y2="134" class="arch-line"/>
 
-          <rect x="554" y="24" width="190" height="56" rx="10" class="arch-node arch-violet"/>
-          <text x="649" y="48" text-anchor="middle" class="arch-title">PostgreSQL (Neon)</text>
-          <text x="649" y="66" text-anchor="middle" class="arch-sub">Rooms, Members, Messages</text>
+          <rect x="554" y="22" width="192" height="56" rx="10" class="arch-node arch-violet"/>
+          <text x="650" y="46" text-anchor="middle" class="arch-title">PostgreSQL (Neon)</text>
+          <text x="650" y="64" text-anchor="middle" class="arch-sub">Rooms, Members, Messages</text>
 
-          <rect x="554" y="108" width="190" height="56" rx="10" class="arch-node arch-violet"/>
-          <text x="649" y="132" text-anchor="middle" class="arch-title">Redis (Upstash TLS)</text>
-          <text x="649" y="150" text-anchor="middle" class="arch-sub">presence:user:{id} 60s TTL</text>
+          <rect x="554" y="106" width="192" height="56" rx="10" class="arch-node arch-violet"/>
+          <text x="650" y="130" text-anchor="middle" class="arch-title">Redis (Upstash TLS)</text>
+          <text x="650" y="148" text-anchor="middle" class="arch-sub">presence:user:{id} 60s TTL</text>
         </svg>`,
       backend:
-        'BCrypt password hashing, stateless JWT filter on REST endpoints, StompAuthChannelInterceptor validating Bearer tokens on CONNECT and membership on SUBSCRIBE/SEND, server-derived sender Principal (no client spoofing), canonical direct_key for 1-to-1 rooms, and OpenAPI/Swagger UI docs.',
+        'Spring Boot 3.5.3 REST controllers and STOMP WebSocket controller with paginated history, canonical direct_key (DM:<min>:<max>) to prevent duplicate 1-to-1 rooms, typing indicators, unread counters, and springdoc OpenAPI docs.',
       frontend:
-        'React 18 + TypeScript + Tailwind v4 client featuring 1-to-1 & group room creation, live user search with green Redis presence indicators, typing notifications, unread counters, paginated history, and STOMP auto-reconnect.',
+        'React 18 + TypeScript + Tailwind CSS v4 SPA with user directory search, live online dots, 1-to-1 and group chats, auto-reconnect STOMP client, unread badges, and quick demo accounts (alex / priya).',
       database:
-        'PostgreSQL (users, chat_rooms, room_members, messages) with unique (sender_id, client_message_id) constraint for retry idempotency, plus Redis TTL keys refreshed by /app/presence.ping heartbeats.',
+        'PostgreSQL (users, chat_rooms, room_members, messages) with unique (sender_id, client_message_id) idempotency constraint, plus Redis TTL keys refreshed via /app/presence.ping heartbeats.',
+      security:
+        'BCrypt password hashing, stateless JWT on REST endpoints, StompAuthChannelInterceptor validating Bearer JWT on STOMP CONNECT, room-membership enforcement on SUBSCRIBE/SEND (403 for non-members), and server-derived sender Principal.',
       testing:
-        '17 backend @Test methods across 5 test classes (JUnit 5, Mockito, MockMvc, STOMP WebSocket integration) + 4 frontend Vitest / React Testing Library tests, automated in .github/workflows/ci-cd.yml.',
+        '17 backend @Test methods across 5 test classes (JUnit 5, Mockito, MockMvc, STOMP WebSocket integration) + 4 frontend Vitest / React Testing Library tests, automated via .github/workflows/ci-cd.yml.',
       deployment:
-        'Backend Docker container deployed on Render with PostgreSQL on Neon and TLS Redis on Upstash; frontend SPA deployed on Vercel.',
+        'Frontend hosted on Vercel; Dockerized Spring Boot backend deployed on Render with PostgreSQL on Neon and TLS Redis on Upstash.',
       learned:
-        'Securing WebSocket traffic requires intercepting STOMP CONNECT and SUBSCRIBE frames in ChannelInterceptor—not just HTTP filters—and pairing a client UUID with a database unique constraint prevents duplicate messages on reconnect.',
+        'Validating JWTs and room membership inside the STOMP ChannelInterceptor closed WebSocket subscription gaps, and pairing client UUIDs with a composite database unique constraint eliminated duplicate messages on retries.',
     },
   },
 ];
@@ -271,26 +275,25 @@ export const MORE_WORK = [
     id: 'lakeside-hotel',
     title: 'Lakeside Hotel — Room Booking System',
     tag: 'Java 17 · Spring Boot 3 · PostgreSQL · React',
-    summary:
-      'Full-stack hotel room catalog, reservation confirmation flow, and JWT role-based admin CRUD built with Spring Boot 3.2.5 and React.',
+    problemSolved:
+      'Enables hotel guests to search available rooms by dates and reserve stays while administrators manage room inventory and bookings.',
+    myRole:
+      'Built the Spring Boot 3.2.5 REST API, JPA entities, JWT role-based authentication, and React + Bootstrap booking UI.',
     stack: ['Java 17', 'Spring Boot 3.2.5', 'Spring Security', 'JJWT 0.11.5', 'Spring Data JPA', 'PostgreSQL', 'React 18', 'Bootstrap 5'],
     githubUrl: 'https://github.com/siddhikhalate/Hotel-management',
     liveNote:
-      'Backend API on Render was unresponsive during testing (rooms request timed out), so Live Demo is omitted in favor of source code and UI capture.',
+      'The Render backend was unresponsive during live verification (rooms API timed out), so Live Demo is omitted and source code + screenshot are provided instead.',
     screenshots: [
       {
         src: '/images/hotel-home.webp',
-        alt: 'Lakeside Hotel landing view with room search bar and navigation',
+        fallback: '/screens/lakeside.png',
+        alt: 'Lakeside Hotel landing view with navigation and hero section',
         caption: 'Lakeside Hotel Frontend Interface',
       },
     ],
     details: {
-      problem:
-        'Hotels need a role-separated workflow where guests can search available rooms by date and type while administrators manage room inventory and reservations.',
-      role:
-        'Built the Spring Boot REST API, JPA entities (Room, BookedRoom, User, Role), JWT authentication filter, and React + Bootstrap booking interface.',
       architectureSvg: `
-        <svg viewBox="0 0 680 140" class="arch-svg" role="img" aria-label="Lakeside Hotel architecture showing React frontend communicating via Axios with Spring Boot REST API and PostgreSQL">
+        <svg viewBox="0 0 680 140" class="arch-svg" role="img" aria-label="Lakeside Hotel architecture: React Bootstrap frontend connects via Axios to Spring Boot 3.2.5 REST API and PostgreSQL">
           <rect x="18" y="38" width="168" height="64" rx="10" class="arch-node"/>
           <text x="102" y="66" text-anchor="middle" class="arch-title">React + Bootstrap</text>
           <text x="102" y="84" text-anchor="middle" class="arch-sub">Room Search &amp; Booking</text>
@@ -307,27 +310,20 @@ export const MORE_WORK = [
           <text x="585" y="84" text-anchor="middle" class="arch-sub">JPA / Hibernate Entities</text>
         </svg>`,
       backend:
-        'Spring Boot 3.2.5 controllers (/auth, /rooms, /bookings, /roles, /users) with stateless AuthTokenFilter (JJWT 0.11.5), BCrypt passwords, @PreAuthorize("hasRole(\'ROLE_ADMIN\')") room CRUD, and booking confirmation code generation.',
+        'Spring Boot 3.2.5 REST controllers (/auth, /rooms, /bookings, /roles, /users) with room CRUD, confirmation-code booking lookup, and multipart image handling.',
       frontend:
-        'React 18 + React Router + Bootstrap 5 UI with date-range availability search, room carousel, checkout flow, booking lookup by confirmation code, and admin management routes.',
+        'React 18 + React Router + Bootstrap 5 UI with date-range availability search, room carousel, booking checkout, reservation lookup, and admin room management.',
       database:
-        'PostgreSQL configured in application.yml and pom.xml (migrated from MySQL in git history) using Spring Data JPA / Hibernate entities and multipart room photo byte[] storage.',
+        'PostgreSQL configured in pom.xml and application.yml (migrated from MySQL in git history) using Spring Data JPA / Hibernate entities and byte[] room photos.',
+      security:
+        'Stateless AuthTokenFilter (JJWT 0.11.5), BCryptPasswordEncoder, and @PreAuthorize("hasRole(\'ROLE_ADMIN\')") guarding admin room and booking endpoints.',
       testing:
-        'Includes spring-boot-starter-test scaffold; no custom automated unit or integration test suite has been written in this repository yet.',
+        'Includes spring-boot-starter-test dependency scaffold; no custom automated unit or integration tests are implemented in this repository.',
       deployment:
-        'Frontend build exists on Vercel, while the Render backend is currently down/unreachable; therefore only the repository source and screenshot are linked.',
+        'Frontend build exists on Vercel, while the Render backend is unreachable; only source code and screenshot are shown.',
       learned:
-        'Migrating the database from MySQL to PostgreSQL exposed Hibernate reserved-keyword table conflicts (user/role) and Large Object photo handling differences that required switching Blob columns to byte[].',
+        'Migrating from MySQL to PostgreSQL exposed reserved-keyword table conflicts (user/role) and Large Object photo differences resolved by moving Blob columns to byte[].',
     },
-  },
-  {
-    id: 'shophub',
-    title: 'ShopHub — Full-Stack E-Commerce Starter',
-    tag: 'Java 17 · Spring Boot 3.3.2 · MongoDB · React',
-    summary:
-      'Catalog, cart, checkout, order history, and admin API built with Spring Boot 3.3.2, Spring Data MongoDB, Spring Security (JWT), and a React frontend.',
-    stack: ['Java 17', 'Spring Boot 3.3.2', 'Spring Data MongoDB', 'Spring Security (JWT)', 'React', 'JavaScript'],
-    githubUrl: 'https://github.com/siddhikhalate/E-commerce',
   },
 ];
 
@@ -350,12 +346,6 @@ export const GITHUB_REPOS = [
     languages: ['Java 17', 'JavaScript', 'PostgreSQL'],
     url: 'https://github.com/siddhikhalate/Hotel-management',
   },
-  {
-    name: 'E-commerce',
-    description: 'ShopHub full-stack e-commerce catalog, cart, and order management built with Spring Boot 3, MongoDB, JWT auth, and React.',
-    languages: ['Java 17', 'JavaScript', 'MongoDB'],
-    url: 'https://github.com/siddhikhalate/E-commerce',
-  },
 ];
 
 export const EXPERIENCE = [
@@ -364,9 +354,9 @@ export const EXPERIENCE = [
     role: 'Trainee Software Engineer',
     org: 'SETTribe LLP, Pune',
     bullets: [
-      'Developed, debugged, and maintained backend modules in Java and Spring Boot using MySQL and Hibernate/JPA.',
-      'Built and consumed REST APIs integrating React frontend screens with the Java backend.',
-      'Prepared API documentation and worked through Agile/Scrum sprint tasks tracked in Jira and Git.',
+      'Developed, debugged, and maintained Java and Spring Boot backend modules with MySQL and Hibernate/JPA.',
+      'Built and consumed REST APIs connecting React frontend screens with the Java backend.',
+      'Prepared API documentation and worked through Agile/Scrum sprint tasks using Jira and Git.',
     ],
   },
   {
@@ -374,16 +364,16 @@ export const EXPERIENCE = [
     role: 'Java Developer Intern',
     org: 'PRS Software Services',
     bullets: [
-      'Wrote Java applications applying Core Java, object-oriented design, and relational database concepts.',
-      'Followed team coding workflows and tracked assigned tasks in Jira under mentor guidance.',
+      'Built Java programs applying Core Java, OOP, and relational database concepts under mentor guidance.',
+      'Followed team coding workflows and tracked internship tasks using Jira.',
     ],
   },
   {
     period: '2023 – 2024',
-    role: 'Java Full Stack Development Course (6 Months)',
+    role: 'Java Full Stack Development Training (6 Months)',
     org: 'SEED Infotech',
     bullets: [
-      'Completed a 6-month full-stack curriculum covering Core Java, Spring Boot, Hibernate/JPA, REST APIs, MySQL, React, and Angular.',
+      'Completed a 6-month training course covering Core Java, Spring Boot, Hibernate/JPA, REST APIs, MySQL, React, and Angular.',
     ],
   },
   {
@@ -391,8 +381,8 @@ export const EXPERIENCE = [
     role: 'Web Developer Intern',
     org: 'The Spark Foundation',
     bullets: [
-      'Built responsive web pages and interactive UI components using HTML, CSS, JavaScript, and Bootstrap.',
-      'Completed internship deliverables using Git and tested basic front-end integration workflows.',
+      'Built responsive web pages and front-end UI components using HTML, CSS, JavaScript, and Bootstrap.',
+      'Completed internship tasks using Git and tested front-end integration flows.',
     ],
   },
 ];
