@@ -40,7 +40,7 @@ Configured as a standard Vite static app (`npm run build` → `dist/`):
 
 ## Contact
 
-- **Email:** Siddh.khalate2000@gmail.com
+- **Email:** siddhi.khalate2000@gmail.com
 - **Phone:** +91 8999919346
 - **LinkedIn:** [linkedin.com/in/siddhi-khalate-04462a224](https://www.linkedin.com/in/siddhi-khalate-04462a224/)
 - **GitHub:** [github.com/siddhikhalate](https://github.com/siddhikhalate)
