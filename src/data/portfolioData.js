@@ -16,9 +16,10 @@ export const PROFILE = {
 };
 
 export const ABOUT_PARAGRAPHS = [
-  'I am a Java Full Stack Developer based in Pune with a B.E. in Information Technology (2023, CGPA 8.6, First Class with Distinction) and trainee and internship experience across Java backend and web teams.',
-  'My primary focus is building Spring Boot REST APIs, stateless JWT and role-based security, and relational data models in MySQL and PostgreSQL with Spring Data JPA/Hibernate, paired with React and TypeScript frontends.',
-  'Across my independent repositories, I have built a six-service event-driven microservices platform using Kafka, Redis, and Docker Compose, alongside a real-time STOMP WebSocket chat application automated with GitHub Actions CI/CD.',
+  'I am a Java Full Stack Developer based in Pune, with a B.E. in Information Technology (2023, CGPA 8.6, First Class with Distinction) and 9 months of trainee and internship experience.',
+  'I build secure REST APIs with Spring Boot, Spring Security and JWT, design data models in MySQL and PostgreSQL with Spring Data JPA/Hibernate, and create user interfaces with React and TypeScript.',
+  'My projects include FinGuard AI, a six-service transaction monitoring platform using Kafka, Redis and Spring AI; PulseChat, a real-time chat application using WebSocket/STOMP; and a Hotel Room Booking System with role-based access.',
+  'I am looking for Java Developer and Java Full Stack Developer roles, and I can join within 15 days.',
 ];
 
 export const SKILL_GROUPS = [
