@@ -269,61 +269,81 @@ export const FEATURED_PROJECTS = [
         'Validating JWTs and room membership inside the STOMP ChannelInterceptor closed WebSocket subscription gaps, and pairing client UUIDs with a composite database unique constraint eliminated duplicate messages on retries.',
     },
   },
-];
-
-export const MORE_WORK = [
   {
     id: 'lakeside-hotel',
-    title: 'Lakeside Hotel — Room Booking System',
-    tag: 'Java 17 · Spring Boot 3 · PostgreSQL · React',
+    eyebrow: 'Featured · Spring Boot REST + JWT Concurrency',
+    title: 'LakeSide Hotel — Room Booking System',
     problemSolved:
-      'Enables hotel guests to search available rooms by dates and reserve stays while administrators manage room inventory and bookings.',
+      'Concurrent reservation requests can trigger overlapping double bookings, while storing raw binary room photos in database rows slows API and gallery loads.',
     myRole:
-      'Built the Spring Boot 3.2.5 REST API, JPA entities, JWT role-based authentication, and React + Bootstrap booking UI.',
-    stack: ['Java 17', 'Spring Boot 3.2.5', 'Spring Security', 'JJWT 0.11.5', 'Spring Data JPA', 'PostgreSQL', 'React 18', 'Bootstrap 5'],
+      'Built the Spring Boot 3.2.5 REST API, Flyway PostgreSQL schema, PESSIMISTIC_WRITE concurrency control, JWT + role-based security, Cloudinary image integration, React 18 UI, and GitHub Actions CI.',
+    stack: [
+      'Java 17',
+      'Spring Boot 3.2.5',
+      'Spring Security 6',
+      'JWT (JJWT 0.11.5)',
+      'Spring Data JPA',
+      'PostgreSQL 16 (Neon)',
+      'Flyway',
+      'Cloudinary',
+      'Swagger / OpenAPI',
+      'React 18',
+      'GitHub Actions',
+    ],
     githubUrl: 'https://github.com/siddhikhalate/Hotel-management',
+    liveUrl: 'https://hotel-management-f7qn.vercel.app',
+    liveLabel: 'Live Demo',
+    swaggerUrl: 'https://hotel-management-mzow.onrender.com/swagger-ui.html',
     liveNote:
-      'The Render backend was unresponsive during live verification (rooms API timed out), so Live Demo is omitted and source code + screenshot are provided instead.',
+      'Frontend hosted on Vercel with Spring Boot REST API in Docker on Render (:9192), Neon PostgreSQL 16, and Cloudinary media storage. Free-tier Render backend takes ~30–60s to wake on first visit (handled by ServerWakeupBanner).',
     screenshots: [
       {
         src: '/images/hotel-home.webp',
         fallback: '/screens/lakeside.png',
-        alt: 'Lakeside Hotel landing view with navigation and hero section',
-        caption: 'Lakeside Hotel Frontend Interface',
+        alt: 'LakeSide Hotel landing view with navigation and hero section',
+        caption: 'LakeSide Hotel Guest & Booking Interface',
       },
     ],
     details: {
       architectureSvg: `
-        <svg viewBox="0 0 680 140" class="arch-svg" role="img" aria-label="Lakeside Hotel architecture: React Bootstrap frontend connects via Axios to Spring Boot 3.2.5 REST API and PostgreSQL">
-          <rect x="18" y="38" width="168" height="64" rx="10" class="arch-node"/>
-          <text x="102" y="66" text-anchor="middle" class="arch-title">React + Bootstrap</text>
-          <text x="102" y="84" text-anchor="middle" class="arch-sub">Room Search &amp; Booking</text>
+        <svg viewBox="0 0 760 186" class="arch-svg" role="img" aria-label="LakeSide Hotel architecture: React 18 frontend on Vercel connects over HTTPS REST + Bearer JWT to Spring Boot 3.2.5 on Render with Neon PostgreSQL 16 and Cloudinary">
+          <rect x="14" y="64" width="176" height="58" rx="10" class="arch-node"/>
+          <text x="102" y="89" text-anchor="middle" class="arch-title">React 18 + Vite UI</text>
+          <text x="102" y="107" text-anchor="middle" class="arch-sub">Vercel SPA + Bootstrap 5</text>
 
-          <line x1="186" y1="70" x2="256" y2="70" class="arch-line"/>
-          <rect x="256" y="30" width="190" height="80" rx="10" class="arch-node arch-accent"/>
-          <text x="351" y="60" text-anchor="middle" class="arch-title">Spring Boot 3.2.5</text>
-          <text x="351" y="78" text-anchor="middle" class="arch-sub">Spring Security + JWT</text>
-          <text x="351" y="95" text-anchor="middle" class="arch-sub">/auth · /rooms · /bookings</text>
+          <line x1="190" y1="93" x2="262" y2="93" class="arch-line"/>
 
-          <line x1="446" y1="70" x2="508" y2="70" class="arch-line"/>
-          <rect x="508" y="38" width="154" height="64" rx="10" class="arch-node arch-violet"/>
-          <text x="585" y="66" text-anchor="middle" class="arch-title">PostgreSQL</text>
-          <text x="585" y="84" text-anchor="middle" class="arch-sub">JPA / Hibernate Entities</text>
+          <rect x="262" y="44" width="232" height="98" rx="10" class="arch-node arch-accent"/>
+          <text x="378" y="74" text-anchor="middle" class="arch-title">Spring Boot 3.2.5 API</text>
+          <text x="378" y="94" text-anchor="middle" class="arch-sub">Render Docker (:9192)</text>
+          <text x="378" y="112" text-anchor="middle" class="arch-sub">AuthTokenFilter + JWT +</text>
+          <text x="378" y="128" text-anchor="middle" class="arch-sub">PESSIMISTIC_WRITE Lock</text>
+
+          <line x1="494" y1="74" x2="554" y2="50" class="arch-line"/>
+          <line x1="494" y1="112" x2="554" y2="134" class="arch-line"/>
+
+          <rect x="554" y="22" width="192" height="56" rx="10" class="arch-node arch-violet"/>
+          <text x="650" y="46" text-anchor="middle" class="arch-title">Neon PostgreSQL 16</text>
+          <text x="650" y="64" text-anchor="middle" class="arch-sub">Flyway V1/V2 + Row Locks</text>
+
+          <rect x="554" y="106" width="192" height="56" rx="10" class="arch-node arch-violet"/>
+          <text x="650" y="130" text-anchor="middle" class="arch-title">Cloudinary Media</text>
+          <text x="650" y="148" text-anchor="middle" class="arch-sub">Room Photo URLs + Fallback</text>
         </svg>`,
       backend:
-        'Spring Boot 3.2.5 REST controllers (/auth, /rooms, /bookings, /roles, /users) with room CRUD, confirmation-code booking lookup, and multipart image handling.',
+        'Five Spring Boot 3.2.5 REST controllers (/auth, /rooms, /bookings, /users, /api/roles) with paginated & filtered search (/rooms/paged), Admin KPI stats (/bookings/admin/stats), confirmation-code lookup, GlobalExceptionHandler (ApiErrorResponse), and Springdoc OpenAPI.',
       frontend:
-        'React 18 + React Router + Bootstrap 5 UI with date-range availability search, room carousel, booking checkout, reservation lookup, and admin room management.',
+        'React 18 + Vite + React Router 6 + Bootstrap 5.3 SPA with date-range availability search, 3-photo room galleries with local fallback, INR & estimated GST preview, /my-bookings, /admin dashboard, and cold-start ServerWakeupBanner.',
       database:
-        'PostgreSQL configured in pom.xml and application.yml (migrated from MySQL in git history) using Spring Data JPA / Hibernate entities and byte[] room photos.',
+        'PostgreSQL 16 (Neon) versioned with Flyway migrations (V1 schema + V2 image URLs & booking/email/code indexes) and hibernate.ddl-auto=validate; BookingService acquires @Lock(LockModeType.PESSIMISTIC_WRITE) before overlap checks.',
       security:
-        'Stateless AuthTokenFilter (JJWT 0.11.5), BCryptPasswordEncoder, and @PreAuthorize("hasRole(\'ROLE_ADMIN\')") guarding admin room and booking endpoints.',
+        'Stateless HS256 JWT authentication via AuthTokenFilter (JJWT 0.11.5), BCryptPasswordEncoder, RegisterRequest DTO isolation, @PreAuthorize("hasRole(\'ROLE_ADMIN\')") on admin endpoints, and ownership checks on bookings and profiles.',
       testing:
-        'Includes spring-boot-starter-test dependency scaffold; no custom automated unit or integration tests are implemented in this repository.',
+        '21 backend tests (JUnit 5, Mockito, MockMvc, Spring Security Test on H2 PostgreSQL mode) and 12 frontend Vitest + React Testing Library tests documented in README, automated in .github/workflows/ci.yml.',
       deployment:
-        'Frontend build exists on Vercel, while the Render backend is unreachable; only source code and screenshot are shown.',
+        'React frontend deployed on Vercel; multi-stage Java 17 Spring Boot container on Render backed by Neon PostgreSQL 16 and Cloudinary, plus docker-compose.yml for local full-stack runs.',
       learned:
-        'Migrating from MySQL to PostgreSQL exposed reserved-keyword table conflicts (user/role) and Large Object photo differences resolved by moving Blob columns to byte[].',
+        'Serializing bookings with @Lock(LockModeType.PESSIMISTIC_WRITE) inside @Transactional prevented concurrent overlapping reservations while permitting same-day check-out/check-in turnover, and Flyway V2 + Cloudinary eliminated PostgreSQL LOB bloat.',
     },
   },
 ];

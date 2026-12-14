@@ -6,7 +6,6 @@ import {
   EXPERIENCE,
   FEATURED_PROJECTS,
   GITHUB_REPOS,
-  MORE_WORK,
   SKILL_GROUPS,
 } from './data/portfolioData.js';
 
@@ -164,84 +163,6 @@ function renderFeaturedProjects() {
         <div id="${panelId}" class="project-details" hidden>
           ${renderDetailBlocks(project.details)}
         </div>
-      </article>
-    `;
-  }).join('');
-}
-
-function renderMoreWork() {
-  const container = document.getElementById('more-work-grid');
-  if (!container) return;
-
-  container.innerHTML = MORE_WORK.map((item) => {
-    const hasDetails = Boolean(item.details);
-    const panelId = `details-${item.id}`;
-    const shot = item.screenshots?.[0];
-
-    return `
-      <article class="glass-card more-card">
-        ${
-          shot
-            ? `<button
-                type="button"
-                class="more-card-thumb js-open-lightbox"
-                data-src="${escapeHtml(shot.src)}"
-                data-alt="${escapeHtml(shot.alt)}"
-                data-caption="${escapeHtml(shot.caption)}"
-                aria-label="Inspect larger screenshot: ${escapeHtml(shot.caption)}"
-              >
-                <img
-                  src="${escapeHtml(shot.src)}"
-                  onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}"
-                  data-fb="${escapeHtml(shot.fallback || '')}"
-                  alt="${escapeHtml(shot.alt)}"
-                  width="720"
-                  height="405"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>`
-            : ''
-        }
-        <div class="more-card-body">
-          <div class="project-eyebrow">${escapeHtml(item.tag)}</div>
-          <h3 class="project-title" style="font-size:1.18rem;">${escapeHtml(item.title)}</h3>
-          <p class="project-kv"><strong>Problem solved:</strong> ${escapeHtml(item.problemSolved)}</p>
-          <p class="project-kv"><strong>My role:</strong> ${escapeHtml(item.myRole)}</p>
-          ${item.liveNote ? `<p class="project-note">${escapeHtml(item.liveNote)}</p>` : ''}
-          <div class="chip-list">
-            ${item.stack.map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`).join('')}
-          </div>
-          <div class="project-actions">
-            ${
-              hasDetails
-                ? `<button
-                    type="button"
-                    class="btn btn-primary btn-sm js-toggle-details"
-                    aria-expanded="false"
-                    aria-controls="${panelId}"
-                  >
-                    Architecture &amp; Details
-                  </button>`
-                : ''
-            }
-            <a
-              class="btn btn-secondary btn-sm"
-              href="${escapeHtml(item.githubUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View source code
-            </a>
-          </div>
-        </div>
-        ${
-          hasDetails
-            ? `<div id="${panelId}" class="project-details" hidden>
-                ${renderDetailBlocks(item.details)}
-              </div>`
-            : ''
-        }
       </article>
     `;
   }).join('');
@@ -511,7 +432,6 @@ function initHero() {
 }
 
 renderFeaturedProjects();
-renderMoreWork();
 renderGithubRepos();
 renderAboutAndSkills();
 renderExperience();

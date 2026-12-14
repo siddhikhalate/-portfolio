@@ -698,52 +698,6 @@ button {
   line-height: 1.55;
 }
 
-/* More Work Row */
-.more-work-heading {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 40px 0 16px;
-  color: var(--text-secondary);
-}
-
-.more-work-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.more-card {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.more-card-thumb {
-  aspect-ratio: 16 / 9;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-  background: #070d1b;
-  padding: 0;
-  width: 100%;
-}
-
-.more-card-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.more-card-body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  flex: 1;
-}
-
 /* ---------- GitHub Section ---------- */
 .github-header {
   display: flex;
@@ -1116,11 +1070,6 @@ button {
   .skills-grid,
   .edu-cred-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .more-work-grid {
-    grid-template-columns: 1fr;
-    max-width: 680px;
   }
 
   .repo-grid {

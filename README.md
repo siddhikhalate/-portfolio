@@ -14,7 +14,7 @@
 
 1. **FinGuard AI** — Six-service Java 21 / Spring Boot 3.3.5 event-driven transaction monitoring platform (Apache Kafka, Redis, PostgreSQL, Flyway, Spring AI with deterministic fallback, React)
 2. **PulseChat** — Real-time 1-to-1 and group chat with Java 17, Spring Boot 3.5.3, STOMP WebSockets, JWT auth on REST & WebSocket frames, PostgreSQL, Redis TTL presence, and React + TypeScript
-3. **More Work:** Lakeside Hotel Room Booking System (Java 17, Spring Boot 3.2.5, Spring Security JWT, PostgreSQL, React)
+3. **LakeSide Hotel** — Full-stack room booking platform with Java 17, Spring Boot 3.2.5, Spring Security JWT, PESSIMISTIC_WRITE double-booking prevention, Flyway + Neon PostgreSQL 16, Cloudinary media URLs, React 18, and GitHub Actions CI
 
 ## Run Locally
 
